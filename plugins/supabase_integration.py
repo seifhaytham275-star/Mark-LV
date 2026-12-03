@@ -181,13 +181,13 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
                 "where table_schema = 'public' and table_type = 'BASE TABLE' "
                 "order by table_name"
             )
-            result = _request("POST", f"/v1/projects/{ref}/database/query", {"query": sql})
+            result = _request("POST", f"/v1/projects/{ref}/database/query/read-only", {"query": sql})
             _show(player, "SUPABASE / PUBLIC TABLES", result)
             count = len(result) if isinstance(result, list) else 0
             return f"Sir, I found {count} public table row(s). The table list is on the display."
         if action == "query":
             sql = _read_only_sql(p.get("sql"))
-            result = _request("POST", f"/v1/projects/{ref}/database/query", {"query": sql})
+            result = _request("POST", f"/v1/projects/{ref}/database/query/read-only", {"query": sql})
             if isinstance(result, list):
                 result = result[:_limit(p.get("limit"))]
             _show(player, "SUPABASE / READ-ONLY QUERY", result)
